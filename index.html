@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PURE CANDY | Cardápio Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rosa-claro: #f8cfd6;
+      --vermelho: #b52a3a;
+      --vermelho-escuro: #8f1f2c;
+      --marrom: #6b3f2a;
+      --branco: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--rosa-claro);
+      color: var(--marrom);
+    }
+
+    header {
+      position: relative;
+      z-index: 1000;
+      background: var(--branco);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 40px 32px 64px 200px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    header img {
+      position: absolute;
+      left: 24px;
+      bottom: -80px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--branco);
+      padding: 8px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--vermelho);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--vermelho-escuro);
+    }
+
+    .hero {
+      margin-top: 45px;
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .hero h1 {
+      color: var(--vermelho);
+      font-size: 2.5rem;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 16px auto 0;
+      font-size: 1.1rem;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--branco);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h3 {
+      color: var(--vermelho);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--vermelho-escuro);
+      font-size: 1.1rem;
+    }
+
+    .floating-menu {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--vermelho);
+      color: var(--branco);
+      padding: 14px 20px;
+      border-radius: 30px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--vermelho-escuro);
+      color: var(--branco);
+      text-align: center;
+      padding: 24px 16px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+      .order-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .order-box {
+      background: var(--branco);
+      padding: 28px;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: scaleIn 0.3s ease;
+    }
+
+    .order-box h2 {
+      color: var(--vermelho);
+      margin-bottom: 16px;
+    }
+
+    .order-box input,
+    .order-box select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 0.95rem;
+    }
+
+    .order-box button {
+      width: 100%;
+      padding: 14px;
+      background: var(--vermelho);
+      color: var(--branco);
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .order-box button:hover {
+      background: var(--vermelho-escuro);
+    }
+
+    .close {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--marrom);
+      cursor: pointer;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://i.imgur.com/u6OM1MU.jpeg" alt="Logo Pure Candy">
+    <nav>
+      <a href="#">Início</a>
+      <a href="#menu">Cardápio</a>
+      <a href="#">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>PURE CANDY</h1>
+    <p>Bolinhos de pote artesanais feitos com amor, qualidade e ingredientes selecionados. Uma experiência doce e inesquecível.</p>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="card">
+      <h3>Brigadeiro Gourmet</h3>
+      <p>Bolo de chocolate com camadas cremosas de brigadeiro artesanal.</p>
+      <div class="price">R$ 12,00</div>
+    </div>
+
+    <div class="card">
+      <h3>Ninho com Nutella</h3>
+      <p>Bolo branco macio com creme de leite Ninho e Nutella.</p>
+      <div class="price">R$ 14,00</div>
+    </div>
+
+    <div class="card">
+      <h3>Red Velvet</h3>
+      <p>Massa aveludada com recheio suave de cream cheese.</p>
+      <div class="price">R$ 15,00</div>
+    </div>
+
+    <div class="card">
+      <h3>Doce de Leite com Nozes</h3>
+      <p>Bolo fofinho com doce de leite cremoso e nozes crocantes.</p>
+      <div class="price">R$ 13,00</div>
+    </div>
+  </section>
+
+  <!-- BOTÃO FLUTUANTE -->
+  <div class="floating-menu" onclick="openOrder()">
+    Fazer Pedido
+  </div>
+
+  <!-- MODAL DE PEDIDO -->
+  <div class="order-modal" id="orderModal">
+    <div class="order-box">
+      <h2>Finalizar Pedido</h2>
+
+      <input type="text" id="nome" placeholder="Seu nome" />
+
+      <select id="categoria">
+        <option value="">Categoria</option>
+        <option>Bolinhos de Pote</option>
+        <option>Copo da Felicidade</option>
+      </select>
+
+      <input type="text" id="sabor" placeholder="Sabor desejado" />
+      <input type="text" id="contato" placeholder="Contato (WhatsApp)" />
+
+      <button onclick="finalizarPedido()">FINALIZAR PEDIDO</button>
+      <span class="close" onclick="closeOrder()">Cancelar</span>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO -->
+  <div class="order-modal" id="successModal">
+    <div class="order-box">
+      <h2>Pedido enviado 💖</h2>
+      <p id="successMessage"></p>
+      <button onclick="closeSuccess()">Fechar</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 PURE CANDY Confeitaria • Qualidade, carinho e sabor</p>
+  </footer>
+
+  <script>
+    function openOrder() {
+      document.getElementById('orderModal').style.display = 'flex';
+    }
+
+    function closeOrder() {
+      document.getElementById('orderModal').style.display = 'none';
+    }
+
+    function finalizarPedido() {
+      const nome = document.getElementById('nome').value || 'Cliente';
+      closeOrder();
+
+      const mensagem = `Obrigado pela sua compra, ${nome}! 💕<br><br>Seu pedido foi recebido com carinho.<br><br>Deus abençoe a sua vida! ✨`;
+      document.getElementById('successMessage').innerHTML = mensagem;
+      document.getElementById('successModal').style.display = 'flex';
+    }
+
+    function closeSuccess() {
+      document.getElementById('successModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
